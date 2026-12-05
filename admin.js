@@ -122,9 +122,18 @@ function formatNoWa(no) {
 
 function buatLinkWa(item) {
   const noWaBersih = formatNoWa(item.no_wa);
+  const labelKategori = deteksiKategori(item);
+  const catatan = item.catatan_teknisi ? `\nCatatan: _${item.catatan_teknisi}_` : "";
   const linkCek = window.location.href.replace("admin.html", "cek.html") + "?nota=" + encodeURIComponent(item.kode_nota);
   const pesanWa = encodeURIComponent(
-    `Halo Kak ${item.nama_pelanggan}, progres pesanan *${item.nama_barang}* (${item.kode_nota}) saat ini: *${item.status}*.\n\nLihat bukti foto & detailnya di sini:\n${linkCek}`
+    `*[DEMO] KabarJasa — Update Progres Pesanan*\n\n` +
+    `Halo Kak *${item.nama_pelanggan}*,\n` +
+    `• *Kode Nota:* ${item.kode_nota}\n` +
+    `• *Layanan:* ${labelKategori}\n` +
+    `• *Barang/Jasa:* ${item.nama_barang}\n` +
+    `• *Status Saat Ini:* *${item.status}*` +
+    `${catatan}\n\n` +
+    `Pantau bukti foto & detail progresnya di sini:\n${linkCek}`
   );
   return `https://wa.me/${noWaBersih}?text=${pesanWa}`;
 }
