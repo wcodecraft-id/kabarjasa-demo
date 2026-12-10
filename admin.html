@@ -55,7 +55,7 @@
 <div class="container py-4" style="max-width: 960px;">
   <div class="mb-3">
     <h4 class="fw-bold mb-1" style="color: #3D5245;">Dasbor Admin &amp; Teknisi <span class="badge rounded-pill align-middle" style="font-size: 0.72rem; background-color: rgba(91, 122, 103, 0.15); color: #3D5245;">Mode Demo</span></h4>
-    <p class="small mb-0 fw-medium" style="color: #3D5245;">Uji coba kelola pesanan baru, bukti foto progres, dan notifikasi WhatsApp pelanggan.</p>
+    <p class="small mb-0 fw-medium" style="color: #3D5245;">Uji coba kelola pesanan baru, bukti foto progres, dan notifikasi WhatsApp pelanggan. Data tersimpan lokal di browser ini dan kirim WA demo dialihkan ke nomor simulasi.</p>
   </div>
 
   <div class="card-custom p-3 p-md-4 mb-4">
@@ -76,7 +76,7 @@
       </div>
       <div class="col-md-4 col-lg-2">
         <label class="form-label small text-muted mb-1">No. WhatsApp (628...)</label>
-        <input type="text" id="noWa" class="form-control" placeholder="628000000000000" required>
+        <input type="text" id="noWa" class="form-control" placeholder="6280000000000" required>
       </div>
       <div class="col-md-4 col-lg-2">
         <label class="form-label small text-muted mb-1">Nama Barang / Jasa</label>
@@ -94,7 +94,10 @@
 
   <div class="d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-2 mb-3">
     <h6 class="fw-bold mb-0">Daftar Pesanan Aktif</h6>
-    <input type="text" id="cariNama" class="form-control form-control-sm" style="max-width: 100%; width: 260px;" placeholder="Cari nama atau nota...">
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+      <button type="button" id="btnResetDemo" class="btn btn-outline-secondary btn-sm">Reset Demo</button>
+      <input type="text" id="cariNama" class="form-control form-control-sm" style="max-width: 100%; width: 220px;" placeholder="Cari nama atau nota...">
+    </div>
   </div>
 
   <div id="daftarPesanan" class="d-flex flex-column gap-2">
@@ -152,7 +155,13 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-<script type="module" src="admin.js?v=26"></script>
+<script src="admin.js?v=27">
+  document.getElementById("btnResetDemo")?.addEventListener("click", () => {
+  if (confirm("Kembalikan data demo ke kondisi awal?")) {
+    simpanStorage(DATA_AWAL_DEMO);
+    sinkronTampilan();
+  }
+});
+</script>
 </body>
-  </html>
-  
+</html>
