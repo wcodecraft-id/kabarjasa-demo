@@ -46,18 +46,18 @@
     .nav-btn { font-size: 0.85rem; padding: 6px 14px; border-radius: 8px; white-space: nowrap; }
     @media (max-width: 576px) {
       .navbar-brand { font-size: 1.15rem !important; }
-      .nav-btn { font-size: 0.74rem; padding: 5px 9px; }
+      .nav-btn { font-size: 0.74rem; padding: 5px 10px; }
     }
     .hero-wrapper {
       position: relative;
-      height: 410px;
+      min-height: 430px;
       display: flex;
       align-items: center;
       overflow: hidden;
       background-color: #243029;
     }
     @media (max-width: 576px) {
-      .hero-wrapper { height: 330px; }
+      .hero-wrapper { min-height: 365px; }
     }
     .hero-slide {
       position: absolute;
@@ -161,18 +161,26 @@
 
     .service-img {
       width: 100%;
-      height: 120px;
+      height: 132px;
       object-fit: cover;
       border-radius: 12px 12px 0 0;
     }
+    @media (min-width: 768px) {
+      .service-img { height: 145px; }
+    }
 
     /* Widget CS Melayang + Animasi Bubble */
-    .cs-float-wrap { position: fixed; bottom: 22px; right: 22px; z-index: 1050; display: flex; flex-direction: column; align-items: flex-end; }
+    .cs-float-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 1050; display: flex; flex-direction: column; align-items: flex-end; }
     .cs-bubble-hint {
       background: #FFFFFF; color: #26322C; padding: 7px 14px; border-radius: 14px 14px 4px 14px;
       font-size: 0.8rem; font-weight: 600; box-shadow: 0 6px 20px rgba(38, 50, 44, 0.14);
       border: 1px solid #DCE5E0; margin-bottom: 10px;
       animation: floatBounce 3s ease-in-out infinite;
+    }
+    @media (max-width: 576px) {
+      .cs-float-wrap { bottom: 16px; right: 16px; }
+      .cs-bubble-hint { font-size: 0.74rem; padding: 6px 11px; }
+      .cs-btn-circle { width: 50px !important; height: 50px !important; }
     }
     @keyframes floatBounce {
       0%, 100% { transform: translateY(0); }
@@ -196,7 +204,7 @@
       100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
     }
     .cs-chat-box {
-      width: 310px; max-width: calc(100vw - 36px);
+      width: 310px; max-width: calc(100vw - 32px);
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
       border: 1px solid #D5E2DB; border-radius: 18px;
       box-shadow: 0 14px 36px rgba(38, 50, 44, 0.18);
@@ -235,8 +243,8 @@
   <div class="hero-slide slide-4"></div>
   <div class="hero-overlay"></div>
 
-  <div class="container hero-content py-4" style="max-width: 760px;">
-    <div class="text-center px-2">
+  <div class="container hero-content py-4 py-md-5" style="max-width: 760px;">
+    <div class="text-center px-2 px-md-3">
       <span class="badge-glass mb-3 d-inline-block">Transparan • Mode Demo Lokal • Terintegrasi WhatsApp</span>
       <h1 class="fs-2 fs-md-1 fw-bold mb-3">Kabar Progres Jasa & Pesanan dalam Satu Kode Nota</h1>
       <p class="small fs-md-6 mb-0" style="color: #F2F6F4; line-height: 1.65;">
@@ -249,29 +257,29 @@
 </header>
 
 <section class="py-4 py-md-5">
-  <div class="container" style="max-width: 960px;">
-    <div class="glass-panel p-4 p-md-5">
+  <div class="container px-3 px-md-4" style="max-width: 960px;">
+    <div class="glass-panel p-3 p-sm-4 p-md-5">
       <div class="text-center mb-4">
         <span class="badge rounded-pill px-3 py-2 mb-2" style="background-color: rgba(91, 122, 103, 0.14); color: #516C5D;">Cara Kerja Sistem</span>
         <h5 class="fw-bold mb-0">Alur Kerja KabarJasa</h5>
       </div>
-      <div class="row g-3 text-center">
+      <div class="row g-3 g-md-4 text-center">
         <div class="col-md-4">
-          <div class="glass-card p-4 h-100">
+          <div class="glass-card p-3 p-md-4 h-100">
             <div class="step-badge mb-3">1</div>
             <h6 class="fw-bold">Catat & Foto Awal</h6>
             <p class="text-muted small mb-0">Admin mencatat pesanan baru, mengunggah foto kondisi awal, dan sistem membuat kode nota unik otomatis.</p>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="glass-card p-4 h-100">
+          <div class="glass-card p-3 p-md-4 h-100">
             <div class="step-badge mb-3">2</div>
             <h6 class="fw-bold">Update Bukti Pengerjaan</h6>
             <p class="text-muted small mb-0">Teknisi memperbarui status pengerjaan beserta foto tahap proses dan hasil akhir langsung dari HP atau laptop.</p>
           </div>
         </div>
         <div class="col-md-4">
-          <div class="glass-card p-4 h-100">
+          <div class="glass-card p-3 p-md-4 h-100">
             <div class="step-badge mb-3">3</div>
             <h6 class="fw-bold">Kabari ke WhatsApp</h6>
             <p class="text-muted small mb-0">Sekali klik tombol kirim, pelanggan siap menerima pesan beserta tautan bukti foto di WhatsApp.</p>
@@ -283,12 +291,12 @@
 </section>
 
 <section class="pb-5">
-  <div class="container" style="max-width: 960px;">
+  <div class="container px-3 px-md-4" style="max-width: 960px;">
     <div class="text-center mb-4">
       <h5 class="fw-bold" style="color: #2F4237;">Fleksibel untuk Berbagai Jenis Usaha Jasa</h5>
-      <p class="text-small" style="color: #52665B;">Dapat disesuaikan untuk UMKM maupun bengkel spesialis.</p>
+      <p class="small mb-0" style="color: #52665B;">Dapat disesuaikan untuk UMKM maupun bengkel spesialis.</p>
     </div>
-    <div class="row g-3">
+    <div class="row g-3 g-md-4">
       <div class="col-6 col-md-3">
         <div class="glass-card overflow-hidden text-center h-100">
           <img src="https://images.unsplash.com/photo-1730389433457-dc2f357d8a46?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" class="service-img" alt="Servis & Bengkel">
@@ -330,7 +338,7 @@
 </section>
 
 <footer class="footer-custom text-center small">
-  <div class="container">
+  <div class="container px-3">
     <p class="mb-1 fw-bold" style="color: #3D5245;">KabarJasa</p>
     <p class="text-muted mb-1">Sistem Pemantauan Progres Layanan & Jasa Berbasis Web (Mode Demo Lokal).</p>
     <p class="text-muted mb-0" style="font-size: 0.8rem;">&copy; 2026 KabarJasa. Seluruh Hak Cipta Dilindungi.</p>
