@@ -143,12 +143,20 @@ document.getElementById("formTambah").addEventListener("submit", async (e) => {
     let base64Before = "";
     if (file) base64Before = await prosesFotoRingan(file);
 
+    const noWaValid = formatNoWa(document.getElementById("noWa").value);
+    if (!noWaValid) {
+      alert("Nomor WhatsApp tidak valid. Gunakan format 628... atau 08... (10–15 digit).");
+      btn.disabled = false;
+      btn.textContent = "Simpan Pesanan";
+      return;
+    }
+
     const pesananBaru = {
       kode_nota: kodeNota,
       kategori_usaha: kategori,
       nama_kategori: LABEL_KATEGORI[kategori] || LABEL_KATEGORI.SRV,
       nama_pelanggan: document.getElementById("namaPelanggan").value.trim() || "Pelanggan Demo",
-      no_wa: document.getElementById("noWa").value.replace(/[^0-9]/g, "") || NOMOR_WA_DEMO,
+      no_wa: noWaValid,
       nama_barang: document.getElementById("namaBarang").value.trim(),
       status: "Diterima",
       catatan_teknisi: "Pesanan telah diterima dan masuk antrean.",
@@ -179,12 +187,14 @@ function formatNoWa(no) {
   if (bersih.startsWith("0")) {
     bersih = "62" + bersih.slice(1);
   }
+  if (!bersih.startsWith("62") || bersih.length < 10 || bersih.length > 15) {
+    return "";
+  }
   return bersih;
 }
 
 function buatLinkWa(item) {
-  // Di versi demo, tujuan WA dikunci ke nomor simulasi agar tidak mengirim ke nomor orang lain
-  const noWaTujuan = NOMOR_WA_DEMO;
+  const noWaTujuan = formatNoWa(item.no_wa) || NOMOR_WA_DEMO;
   const labelKategori = deteksiKategori(item);
   const catatan = item.catatan_teknisi ? `\nCatatan: _${item.catatan_teknisi}_` : "";
   const linkCek = window.location.href.replace("admin.html", "cek.html") + "?nota=" + encodeURIComponent(item.kode_nota);
@@ -335,6 +345,13 @@ document.getElementById("btnSimpanUpdate").addEventListener("click", async () =>
 
 document.getElementById("cariNama").addEventListener("input", () => {
   sinkronTampilan();
+});
+
+document.getElementById("btnResetDemo")?.addEventListener("click", () => {
+  if (confirm("Kembalikan data demo ke kondisi awal?")) {
+    simpanStorage(DATA_AWAL_DEMO);
+    sinkronTampilan();
+  }
 });
 
 // Muat data awal saat halaman dibuka
