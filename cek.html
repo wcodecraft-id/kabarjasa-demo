@@ -44,7 +44,7 @@
       border-color: #5B7A67;
       color: #FFFFFF;
     }
-    .draft-banner {
+    .draft-info-banner {
       background: #F4F8F5;
       border: 1px solid #C6D6CD;
       border-radius: 14px;
@@ -77,20 +77,19 @@
 <div class="container py-4 py-md-5" style="max-width: 680px;">
   <div class="text-center mb-4">
     <h4 class="fw-bold mb-1" style="color: #3D5245;">Cek Progres Pesanan <span class="badge rounded-pill align-middle" style="font-size: 0.72rem; background-color: rgba(91, 122, 103, 0.15); color: #3D5245;">Mode Demo</span></h4>
-    <p class="text-muted small mb-0">Masukkan kode nota untuk melihat status &amp; bukti foto pengerjaan</p>
+    <p class="text-muted small mb-0">Masukkan kode nota resmi untuk melihat status &amp; bukti foto pengerjaan</p>
   </div>
 
-  <!-- Banner draf terbaru dari index.html (terpisah dari nota resmi) -->
-  <div id="draftBanner" class="draft-banner p-3 mb-3 d-none">
+  <!-- Info draf masuk (hanya tautan ke Admin, tidak tercampur hasil Cek Nota) -->
+  <div id="draftInfoBanner" class="draft-info-banner p-3 mb-3 d-none">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div class="small">
-        <span class="fw-bold">&#10003; Draf masuk:</span>
-        <span id="draftKode" class="fw-bold"></span>
-        <span id="draftDetail" class="text-muted"></span>
+        <span class="fw-bold">Draf baru di antrean:</span>
+        <span id="draftInfoText" class="text-muted"></span>
       </div>
       <div class="d-flex gap-2">
-        <button type="button" id="btnLihatDraft" class="btn btn-sm btn-sage py-0 px-2" style="font-size: 0.76rem;">Cek Draf</button>
-        <button type="button" id="btnSembunyiDraft" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.76rem;">Tutup</button>
+        <a id="linkProsesAdmin" href="admin.html" class="btn btn-sm btn-sage py-0 px-2" style="font-size: 0.76rem;">Proses di Admin</a>
+        <button type="button" id="btnTutupDraftInfo" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.76rem;">Tutup</button>
       </div>
     </div>
   </div>
@@ -242,52 +241,20 @@
     }
   }
 
-  let draftTerbaru = null;
-
-  function renderDraftBanner(targetKode) {
+  function renderDraftInfoBanner() {
     const daftarDraft = muatDraftDemo();
-    const banner = document.getElementById("draftBanner");
+    const banner = document.getElementById("draftInfoBanner");
     if (daftarDraft.length === 0) {
       banner.classList.add("d-none");
-      return null;
+      return;
     }
 
-    const found = targetKode
-      ? daftarDraft.find(d => String(d.kode_draft || "").toUpperCase() === targetKode.toUpperCase())
-      : daftarDraft[0];
-
-    draftTerbaru = found || daftarDraft[0];
-    document.getElementById("draftKode").textContent = draftTerbaru.kode_draft;
-    document.getElementById("draftDetail").textContent =
-      ` • ${draftTerbaru.kategori_utama} (${draftTerbaru.layanan}) — ${draftTerbaru.nama_pelanggan}`;
+    const latest = daftarDraft[0];
+    document.getElementById("draftInfoText").textContent =
+      ` ${latest.kode_draft} (${latest.kategori_utama} — ${latest.layanan})`;
+    document.getElementById("linkProsesAdmin").href =
+      `admin.html?draft=${encodeURIComponent(latest.kode_draft)}`;
     banner.classList.remove("d-none");
-    return draftTerbaru;
-  }
-
-  function tampilkanHasilData(kodeLabel, data) {
-    const infoEl = document.getElementById('pesanInfo');
-    const hasilEl = document.getElementById('hasilContainer');
-    const statusEl = document.getElementById('tampilStatusBadge');
-
-    document.getElementById('tampilNota').textContent = kodeLabel;
-    document.getElementById('tampilKategori').textContent = deteksiKategori(data, kodeLabel);
-    document.getElementById('tampilBarang').textContent = data.nama_barang;
-    document.getElementById('tampilPelanggan').textContent = "Pelanggan: " + (data.nama_pelanggan || "Pelanggan Demo");
-    statusEl.textContent = data.status;
-    terapkanWarnaBadgeStatus(statusEl, data.status);
-    document.getElementById('tampilCatatan').textContent = data.catatan_teknisi || "Sedang dalam antrean pengerjaan.";
-
-    ['step1', 'step2', 'step3'].forEach(id => document.getElementById(id).classList.remove('step-active'));
-    document.getElementById('step1').classList.add('step-active');
-    if (data.status === 'Diproses' || data.status === 'Siap Diambil') document.getElementById('step2').classList.add('step-active');
-    if (data.status === 'Siap Diambil') document.getElementById('step3').classList.add('step-active');
-
-    document.getElementById('fotoBefore').src = data.foto_before || imgKosong;
-    document.getElementById('fotoProses').src = data.foto_proses || imgKosong;
-    document.getElementById('fotoAfter').src = data.foto_after || imgKosong;
-
-    infoEl.classList.add('d-none');
-    hasilEl.classList.remove('d-none');
   }
 
   function renderTombolNotaCepat() {
@@ -357,23 +324,30 @@
       const data = daftar.find(item => String(item.kode_nota || "").toUpperCase() === kodeBersih);
 
       if (data) {
-        tampilkanHasilData(kodeBersih, data);
-        return;
-      }
+        const statusEl = document.getElementById('tampilStatusBadge');
 
-      const draft = muatDraftDemo().find(item => String(item.kode_draft || "").toUpperCase() === kodeBersih);
-      if (draft) {
-        tampilkanHasilData(kodeBersih, {
-          nama_kategori: `${draft.kategori_utama} (Draf)`,
-          nama_barang: draft.layanan,
-          nama_pelanggan: `${draft.nama_pelanggan} • WA: ${draft.no_wa}`,
-          status: "Diterima",
-          catatan_teknisi: "Draf permintaan dari beranda demo (menunggu verifikasi admin untuk terbit nota resmi)."
-        });
-        return;
-      }
+        document.getElementById('tampilNota').textContent = kodeBersih;
+        document.getElementById('tampilKategori').textContent = deteksiKategori(data, kodeBersih);
+        document.getElementById('tampilBarang').textContent = data.nama_barang;
+        document.getElementById('tampilPelanggan').textContent = "Pelanggan: " + (data.nama_pelanggan || "Pelanggan Demo");
+        statusEl.textContent = data.status;
+        terapkanWarnaBadgeStatus(statusEl, data.status);
+        document.getElementById('tampilCatatan').textContent = data.catatan_teknisi || "Sedang dalam antrean pengerjaan.";
 
-      infoEl.textContent = "Kode nota tidak ditemukan. Periksa kembali penulisan nota Anda.";
+        ['step1', 'step2', 'step3'].forEach(id => document.getElementById(id).classList.remove('step-active'));
+        document.getElementById('step1').classList.add('step-active');
+        if (data.status === 'Diproses' || data.status === 'Siap Diambil') document.getElementById('step2').classList.add('step-active');
+        if (data.status === 'Siap Diambil') document.getElementById('step3').classList.add('step-active');
+
+        document.getElementById('fotoBefore').src = data.foto_before || imgKosong;
+        document.getElementById('fotoProses').src = data.foto_proses || imgKosong;
+        document.getElementById('fotoAfter').src = data.foto_after || imgKosong;
+
+        infoEl.classList.add('d-none');
+        hasilEl.classList.remove('d-none');
+      } else {
+        infoEl.textContent = "Kode nota resmi tidak ditemukan. Jika Anda baru mengirim draf dari beranda, proses terlebih dahulu di Dasbor Admin.";
+      }
     } catch (err) {
       infoEl.textContent = "Terjadi kesalahan saat membaca data demo: " + err.message;
     }
@@ -384,28 +358,16 @@
     cariPesanan(document.getElementById('inputNota').value);
   });
 
-  document.getElementById('btnLihatDraft').addEventListener('click', () => {
-    if (!draftTerbaru) return;
-    document.getElementById('inputNota').value = draftTerbaru.kode_draft;
-    cariPesanan(draftTerbaru.kode_draft);
+  document.getElementById('btnTutupDraftInfo').addEventListener('click', () => {
+    document.getElementById('draftInfoBanner').classList.add('d-none');
   });
 
-  document.getElementById('btnSembunyiDraft').addEventListener('click', () => {
-    document.getElementById('draftBanner').classList.add('d-none');
-  });
-
+  renderDraftInfoBanner();
   renderTombolNotaCepat();
 
   const urlParams = new URLSearchParams(window.location.search);
-  const draftOtomatis = urlParams.get('draft');
   const notaOtomatis = urlParams.get('nota');
-
-  renderDraftBanner(draftOtomatis);
-
-  if (draftOtomatis) {
-    document.getElementById('inputNota').value = draftOtomatis.toUpperCase();
-    cariPesanan(draftOtomatis);
-  } else if (notaOtomatis) {
+  if (notaOtomatis) {
     document.getElementById('inputNota').value = notaOtomatis;
     cariPesanan(notaOtomatis);
   }
