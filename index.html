@@ -139,6 +139,7 @@
     .service-select-card {
       cursor: pointer;
       position: relative;
+      overflow: hidden;
       user-select: none;
     }
     .service-select-card.is-selected {
@@ -148,8 +149,9 @@
     }
     .service-picked-badge {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
       background-color: #3D5245;
       color: #FFFFFF;
       font-size: 0.72rem;
@@ -157,7 +159,7 @@
       padding: 3px 9px;
       border-radius: 999px;
       display: none;
-      box-shadow: 0 4px 10px rgba(38, 50, 44, 0.2);
+      box-shadow: 0 4px 10px rgba(38, 50, 44, 0.25);
     }
     .service-select-card.is-selected .service-picked-badge {
       display: inline-block;
@@ -458,4 +460,226 @@
         <strong class="d-block" style="font-size: 0.92rem;">Bantuan & Masukan</strong>
         <small style="font-size: 0.75rem; opacity: 0.9;">Sampaikan bug, saran, atau pertanyaan</small>
       </div>
-      <button type="button" id="btnC
+      <button type="button" id="btnCloseCs" class="btn-close btn-close-white btn-sm"></button>
+    </div>
+    <form id="formCs" class="p-3">
+      <div class="mb-2">
+        <label class="form-label small text-muted mb-1">Kategori Pesan</label>
+        <select id="csKategori" class="form-select form-select-sm">
+          <option value="Saran & Kritik">Saran & Kritik</option>
+          <option value="Lapor Bug / Kendala">Lapor Bug / Kendala</option>
+          <option value="Tanya Layanan / Pesanan">Tanya Layanan / Pesanan</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="mb-2">
+        <input type="text" id="csPengirim" class="form-control form-control-sm" placeholder="Masukkan Email Anda" required>
+      </div>
+      <div class="mb-2">
+        <textarea id="csPesan" class="form-control form-control-sm" rows="3" placeholder="Tulis pesan, bug, atau saran Anda..." required></textarea>
+      </div>
+      <button type="submit" id="btnKirimCs" class="btn btn-sage btn-sm w-100 fw-semibold">Kirim Pesan</button>
+      <div id="csSukses" class="text-success small text-center mt-2 d-none fw-semibold">Terima kasih! Pesan Anda telah diterima.</div>
+    </form>
+  </div>
+
+  <div id="csBubbleHint" class="cs-bubble-hint">Ada bug atau saran? 💬</div>
+  <button type="button" id="btnToggleCs" class="cs-btn-circle" aria-label="Customer Service">
+    <span class="cs-pulse"></span>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+  </button>
+</div>
+
+<script>
+  const STORAGE_KEY = 'kabarjasa_demo_prefill';
+  const cards = Array.from(document.querySelectorAll('.service-select-card'));
+  const btnLainnya = document.getElementById('btnPilihLainnya');
+  const panelPilihan = document.getElementById('panelPilihanJasa');
+  const labelTerpilih = document.getElementById('labelJasaTerpilih');
+  const hintTerpilih = document.getElementById('hintJasaTerpilih');
+  const wrapLainnya = document.getElementById('wrapInputLainnya');
+  const inputLainnya = document.getElementById('inputJasaLainnya');
+  const btnReset = document.getElementById('btnResetJasa');
+  const btnLanjut = document.getElementById('btnLanjutCekNota');
+
+  let currentSelection = null;
+
+  function getSelectedSub() {
+    const checked = document.querySelector('input[name="subKebutuhan"]:checked');
+    return checked ? checked.value : 'Cek progres & foto nota';
+  }
+
+  function syncLinkAndStorage() {
+    if (!currentSelection) {
+      btnLanjut.href = 'cek.html';
+      return;
+    }
+
+    const isOther = currentSelection.key === 'lainnya';
+    const customLabel = (inputLainnya.value || '').trim();
+    const displayLabel = isOther ? (customLabel || 'Lainnya') : currentSelection.label;
+    const sub = getSelectedSub();
+
+    const payload = {
+      key: currentSelection.key,
+      label: displayLabel,
+      isOther,
+      sampleNota: currentSelection.sample || 'PRT-101',
+      subKebutuhan: sub,
+      updatedAt: Date.now()
+    };
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (_) {}
+
+    const params = new URLSearchParams({
+      jasa: currentSelection.key,
+      sub: sub
+    });
+    if (isOther && customLabel) {
+      params.set('lainnya', customLabel);
+    } else if (payload.sampleNota) {
+      params.set('sample', payload.sampleNota);
+    }
+
+    btnLanjut.href = `cek.html?${params.toString()}`;
+    labelTerpilih.innerHTML = `&#10003; Dipilih: ${escapeHtml(displayLabel)}`;
+  }
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function selectCard(cardEl) {
+    cards.forEach((c) => {
+      const active = c === cardEl;
+      c.classList.toggle('is-selected', active);
+      c.setAttribute('aria-checked', String(active));
+    });
+
+    btnLainnya.classList.remove('is-selected');
+    btnLainnya.setAttribute('aria-pressed', 'false');
+    wrapLainnya.classList.add('d-none');
+
+    currentSelection = {
+      key: cardEl.dataset.key,
+      label: cardEl.dataset.label,
+      sample: cardEl.dataset.sample
+    };
+
+    hintTerpilih.textContent = cardEl.dataset.hint;
+    panelPilihan.classList.remove('d-none');
+    syncLinkAndStorage();
+  }
+
+  function selectOther() {
+    cards.forEach((c) => {
+      c.classList.remove('is-selected');
+      c.setAttribute('aria-checked', 'false');
+    });
+
+    btnLainnya.classList.add('is-selected');
+    btnLainnya.setAttribute('aria-pressed', 'true');
+    wrapLainnya.classList.remove('d-none');
+
+    currentSelection = {
+      key: 'lainnya',
+      label: 'Lainnya',
+      sample: 'PRT-101'
+    };
+
+    hintTerpilih.textContent = 'Contoh alur: tulis jenis jasa Anda, lalu bawa konteks ini sebagai filter contoh di halaman Cek Nota.';
+    panelPilihan.classList.remove('d-none');
+    syncLinkAndStorage();
+    inputLainnya.focus();
+  }
+
+  function resetSelection() {
+    currentSelection = null;
+    cards.forEach((c) => {
+      c.classList.remove('is-selected');
+      c.setAttribute('aria-checked', 'false');
+    });
+    btnLainnya.classList.remove('is-selected');
+    btnLainnya.setAttribute('aria-pressed', 'false');
+    wrapLainnya.classList.add('d-none');
+    inputLainnya.value = '';
+    panelPilihan.classList.add('d-none');
+    btnLanjut.href = 'cek.html';
+    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => selectCard(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectCard(card);
+      }
+    });
+  });
+
+  btnLainnya.addEventListener('click', selectOther);
+  btnReset.addEventListener('click', resetSelection);
+  inputLainnya.addEventListener('input', syncLinkAndStorage);
+  document.querySelectorAll('input[name="subKebutuhan"]').forEach((r) => {
+    r.addEventListener('change', syncLinkAndStorage);
+  });
+
+  // Widget CS
+  const chatBox = document.getElementById('csChatBox');
+  const hint = document.getElementById('csBubbleHint');
+
+  document.getElementById('btnToggleCs').addEventListener('click', () => {
+    const terbuka = chatBox.style.display === 'block';
+    chatBox.style.display = terbuka ? 'none' : 'block';
+    hint.style.display = terbuka ? 'block' : 'none';
+  });
+
+  document.getElementById('btnCloseCs').addEventListener('click', () => {
+    chatBox.style.display = 'none';
+    hint.style.display = 'block';
+  });
+
+  document.getElementById('formCs').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btnKirimCs');
+    btn.disabled = true;
+    btn.textContent = "Mengirim...";
+
+    const kategori = document.getElementById('csKategori').value;
+    const pengirim = document.getElementById('csPengirim').value || "Anonim";
+    const pesan = document.getElementById('csPesan').value;
+
+    try {
+      const resEmail = await fetch("https://formspree.io/f/xaeogylo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: `[KabarJasa] ${kategori} dari ${pengirim}`,
+          Kategori: kategori,
+          Pengirim: pengirim,
+          Pesan: pesan
+        })
+      });
+
+      if (!resEmail.ok) throw new Error("Gagal mengirim notifikasi email.");
+
+      document.getElementById('formCs').reset();
+      document.getElementById('csSukses').classList.remove('d-none');
+      setTimeout(() => document.getElementById('csSukses').classList.add('d-none'), 4000);
+    } catch (err) {
+      alert("Maaf, gagal mengirim pesan: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Kirim Pesan";
+    }
+  });
+</script>
+</body>
+</html>
