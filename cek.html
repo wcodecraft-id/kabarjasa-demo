@@ -44,7 +44,7 @@
       border-color: #5B7A67;
       color: #FFFFFF;
     }
-    .prefill-banner {
+    .draft-banner {
       background: #F4F8F5;
       border: 1px solid #C6D6CD;
       border-radius: 14px;
@@ -80,24 +80,24 @@
     <p class="text-muted small mb-0">Masukkan kode nota untuk melihat status &amp; bukti foto pengerjaan</p>
   </div>
 
-  <!-- Banner konteks/filter contoh dari index.html -->
-  <div id="prefillBanner" class="prefill-banner p-3 mb-3 d-none">
+  <!-- Banner draf terbaru dari index.html (terpisah dari nota resmi) -->
+  <div id="draftBanner" class="draft-banner p-3 mb-3 d-none">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
       <div class="small">
-        <span class="fw-bold">&#10003; Filter contoh:</span>
-        <span id="prefillLabel" class="fw-semibold"></span>
-        <span id="prefillSub" class="text-muted"></span>
+        <span class="fw-bold">&#10003; Draf masuk:</span>
+        <span id="draftKode" class="fw-bold"></span>
+        <span id="draftDetail" class="text-muted"></span>
       </div>
       <div class="d-flex gap-2">
-        <button type="button" id="btnPakaiContoh" class="btn btn-sm btn-sage py-0 px-2" style="font-size: 0.76rem;">Cek Contoh</button>
-        <button type="button" id="btnResetPrefill" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.76rem;">Reset</button>
+        <button type="button" id="btnLihatDraft" class="btn btn-sm btn-sage py-0 px-2" style="font-size: 0.76rem;">Cek Draf</button>
+        <button type="button" id="btnSembunyiDraft" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.76rem;">Tutup</button>
       </div>
     </div>
   </div>
 
   <div class="card-custom p-3 p-md-4 mb-4">
     <form id="formCari" class="d-flex gap-2 align-items-stretch">
-      <input type="text" id="inputNota" class="form-control form-control-lg" placeholder="Contoh: PRT-101, SRV-102" required>
+      <input type="text" id="inputNota" class="form-control form-control-lg" placeholder="Contoh: PRT-101, SRV-102, LND-103, JHT-104" required>
       <button type="submit" class="btn btn-sage px-3 px-sm-4 fw-semibold text-nowrap">Cek</button>
     </form>
     <div id="daftarNotaCepat" class="d-flex align-items-center gap-1 gap-sm-2 flex-wrap mt-2 pt-1"></div>
@@ -148,7 +148,7 @@
 
 <script>
   const STORAGE_KEY = "kabarjasa_demo_pesanan_v1";
-  const PREFILL_STORAGE_KEY = "kabarjasa_demo_prefill";
+  const DRAFT_STORAGE_KEY = "kabarjasa_demo_draft_v1";
   const NOMOR_WA_DEMO = "6280000000000";
   const imgKosong = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Crect fill='%23E3ECE7' width='300' height='180'/%3E%3Ctext fill='%235C6F64' font-family='sans-serif' font-size='14' dy='5' text-anchor='middle' x='150' y='90'%3EBelum Ada Foto%3C/text%3E%3C/svg%3E";
 
@@ -157,14 +157,6 @@
     LND: "Laundry & Cuci Sepatu",
     JHT: "Jahit & Konveksi",
     PRT: "Studio & Percetakan"
-  };
-
-  const KEY_TO_LABEL = {
-    servis_bengkel: "Servis & Bengkel",
-    laundry_sepatu: "Laundry & Cuci Sepatu",
-    jahit_konveksi: "Jahit & Konveksi",
-    studio_percetakan: "Studio & Percetakan",
-    lainnya: "Lainnya"
   };
 
   const DATA_AWAL_DEMO = [
@@ -195,6 +187,34 @@
       foto_proses: "",
       foto_after: "",
       waktu_buat: Date.now() - 7200000
+    },
+    {
+      kode_nota: "LND-103",
+      kategori_usaha: "LND",
+      nama_kategori: LABEL_KATEGORI.LND,
+      nama_pelanggan: "Pelanggan Demo",
+      no_wa: NOMOR_WA_DEMO,
+      nama_barang: "Cuci Sepatu Suede & Tas",
+      status: "Diproses",
+      catatan_teknisi: "Tahap pengeringan terkontrol (simulasi demo).",
+      foto_before: "",
+      foto_proses: "",
+      foto_after: "",
+      waktu_buat: Date.now() - 5400000
+    },
+    {
+      kode_nota: "JHT-104",
+      kategori_usaha: "JHT",
+      nama_kategori: LABEL_KATEGORI.JHT,
+      nama_pelanggan: "Pelanggan Demo",
+      no_wa: NOMOR_WA_DEMO,
+      nama_barang: "Permak Celana & Sablon Custom",
+      status: "Diterima",
+      catatan_teknisi: "Antrean jahit masuk (simulasi demo).",
+      foto_before: "",
+      foto_proses: "",
+      foto_after: "",
+      waktu_buat: Date.now() - 6300000
     }
   ];
 
@@ -212,52 +232,62 @@
     }
   }
 
-  function muatPrefillIndex() {
-    const params = new URLSearchParams(window.location.search);
-    const qJasa = (params.get("jasa") || "").trim();
-    const qLainnya = (params.get("lainnya") || "").trim();
-    const qSub = (params.get("sub") || "").trim();
-    const qSample = (params.get("sample") || "").trim().toUpperCase();
-
-    if (qJasa) {
-      const label = qJasa === "lainnya"
-        ? (qLainnya || "Lainnya")
-        : (KEY_TO_LABEL[qJasa] || qJasa);
-      return {
-        key: qJasa,
-        label,
-        subKebutuhan: qSub,
-        sampleNota: qSample || (qJasa === "servis_bengkel" ? "SRV-102" : "PRT-101")
-      };
-    }
-
+  function muatDraftDemo() {
     try {
-      const raw = localStorage.getItem(PREFILL_STORAGE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (!parsed || !parsed.label) return null;
-      return parsed;
+      const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+      const parsed = JSON.parse(raw || "[]");
+      return Array.isArray(parsed) ? parsed : [];
     } catch (_) {
-      return null;
+      return [];
     }
   }
 
-  let aktifPrefill = null;
+  let draftTerbaru = null;
 
-  function renderPrefillBanner() {
-    aktifPrefill = muatPrefillIndex();
-    const banner = document.getElementById("prefillBanner");
-    const labelEl = document.getElementById("prefillLabel");
-    const subEl = document.getElementById("prefillSub");
-
-    if (!aktifPrefill) {
+  function renderDraftBanner(targetKode) {
+    const daftarDraft = muatDraftDemo();
+    const banner = document.getElementById("draftBanner");
+    if (daftarDraft.length === 0) {
       banner.classList.add("d-none");
-      return;
+      return null;
     }
 
-    labelEl.textContent = aktifPrefill.label;
-    subEl.textContent = aktifPrefill.subKebutuhan ? ` • ${aktifPrefill.subKebutuhan}` : "";
+    const found = targetKode
+      ? daftarDraft.find(d => String(d.kode_draft || "").toUpperCase() === targetKode.toUpperCase())
+      : daftarDraft[0];
+
+    draftTerbaru = found || daftarDraft[0];
+    document.getElementById("draftKode").textContent = draftTerbaru.kode_draft;
+    document.getElementById("draftDetail").textContent =
+      ` • ${draftTerbaru.kategori_utama} (${draftTerbaru.layanan}) — ${draftTerbaru.nama_pelanggan}`;
     banner.classList.remove("d-none");
+    return draftTerbaru;
+  }
+
+  function tampilkanHasilData(kodeLabel, data) {
+    const infoEl = document.getElementById('pesanInfo');
+    const hasilEl = document.getElementById('hasilContainer');
+    const statusEl = document.getElementById('tampilStatusBadge');
+
+    document.getElementById('tampilNota').textContent = kodeLabel;
+    document.getElementById('tampilKategori').textContent = deteksiKategori(data, kodeLabel);
+    document.getElementById('tampilBarang').textContent = data.nama_barang;
+    document.getElementById('tampilPelanggan').textContent = "Pelanggan: " + (data.nama_pelanggan || "Pelanggan Demo");
+    statusEl.textContent = data.status;
+    terapkanWarnaBadgeStatus(statusEl, data.status);
+    document.getElementById('tampilCatatan').textContent = data.catatan_teknisi || "Sedang dalam antrean pengerjaan.";
+
+    ['step1', 'step2', 'step3'].forEach(id => document.getElementById(id).classList.remove('step-active'));
+    document.getElementById('step1').classList.add('step-active');
+    if (data.status === 'Diproses' || data.status === 'Siap Diambil') document.getElementById('step2').classList.add('step-active');
+    if (data.status === 'Siap Diambil') document.getElementById('step3').classList.add('step-active');
+
+    document.getElementById('fotoBefore').src = data.foto_before || imgKosong;
+    document.getElementById('fotoProses').src = data.foto_proses || imgKosong;
+    document.getElementById('fotoAfter').src = data.foto_after || imgKosong;
+
+    infoEl.classList.add('d-none');
+    hasilEl.classList.remove('d-none');
   }
 
   function renderTombolNotaCepat() {
@@ -327,30 +357,23 @@
       const data = daftar.find(item => String(item.kode_nota || "").toUpperCase() === kodeBersih);
 
       if (data) {
-        const statusEl = document.getElementById('tampilStatusBadge');
-
-        document.getElementById('tampilNota').textContent = kodeBersih;
-        document.getElementById('tampilKategori').textContent = deteksiKategori(data, kodeBersih);
-        document.getElementById('tampilBarang').textContent = data.nama_barang;
-        document.getElementById('tampilPelanggan').textContent = "Pelanggan: " + data.nama_pelanggan;
-        statusEl.textContent = data.status;
-        terapkanWarnaBadgeStatus(statusEl, data.status);
-        document.getElementById('tampilCatatan').textContent = data.catatan_teknisi || "Sedang dalam antrean pengerjaan.";
-
-        ['step1', 'step2', 'step3'].forEach(id => document.getElementById(id).classList.remove('step-active'));
-        document.getElementById('step1').classList.add('step-active');
-        if (data.status === 'Diproses' || data.status === 'Siap Diambil') document.getElementById('step2').classList.add('step-active');
-        if (data.status === 'Siap Diambil') document.getElementById('step3').classList.add('step-active');
-
-        document.getElementById('fotoBefore').src = data.foto_before || imgKosong;
-        document.getElementById('fotoProses').src = data.foto_proses || imgKosong;
-        document.getElementById('fotoAfter').src = data.foto_after || imgKosong;
-
-        infoEl.classList.add('d-none');
-        hasilEl.classList.remove('d-none');
-      } else {
-        infoEl.textContent = "Kode nota tidak ditemukan. Periksa kembali penulisan nota Anda.";
+        tampilkanHasilData(kodeBersih, data);
+        return;
       }
+
+      const draft = muatDraftDemo().find(item => String(item.kode_draft || "").toUpperCase() === kodeBersih);
+      if (draft) {
+        tampilkanHasilData(kodeBersih, {
+          nama_kategori: `${draft.kategori_utama} (Draf)`,
+          nama_barang: draft.layanan,
+          nama_pelanggan: `${draft.nama_pelanggan} • WA: ${draft.no_wa}`,
+          status: "Diterima",
+          catatan_teknisi: "Draf permintaan dari beranda demo (menunggu verifikasi admin untuk terbit nota resmi)."
+        });
+        return;
+      }
+
+      infoEl.textContent = "Kode nota tidak ditemukan. Periksa kembali penulisan nota Anda.";
     } catch (err) {
       infoEl.textContent = "Terjadi kesalahan saat membaca data demo: " + err.message;
     }
@@ -361,28 +384,28 @@
     cariPesanan(document.getElementById('inputNota').value);
   });
 
-  document.getElementById('btnPakaiContoh').addEventListener('click', () => {
-    const contoh = (aktifPrefill && aktifPrefill.sampleNota) || "PRT-101";
-    document.getElementById('inputNota').value = contoh;
-    cariPesanan(contoh);
+  document.getElementById('btnLihatDraft').addEventListener('click', () => {
+    if (!draftTerbaru) return;
+    document.getElementById('inputNota').value = draftTerbaru.kode_draft;
+    cariPesanan(draftTerbaru.kode_draft);
   });
 
-  document.getElementById('btnResetPrefill').addEventListener('click', () => {
-    try { localStorage.removeItem(PREFILL_STORAGE_KEY); } catch (_) {}
-    aktifPrefill = null;
-    document.getElementById('prefillBanner').classList.add('d-none');
-    if (window.location.search) {
-      const cleanUrl = window.location.pathname;
-      window.history.replaceState({}, "", cleanUrl);
-    }
+  document.getElementById('btnSembunyiDraft').addEventListener('click', () => {
+    document.getElementById('draftBanner').classList.add('d-none');
   });
 
-  renderPrefillBanner();
   renderTombolNotaCepat();
 
   const urlParams = new URLSearchParams(window.location.search);
+  const draftOtomatis = urlParams.get('draft');
   const notaOtomatis = urlParams.get('nota');
-  if (notaOtomatis) {
+
+  renderDraftBanner(draftOtomatis);
+
+  if (draftOtomatis) {
+    document.getElementById('inputNota').value = draftOtomatis.toUpperCase();
+    cariPesanan(draftOtomatis);
+  } else if (notaOtomatis) {
     document.getElementById('inputNota').value = notaOtomatis;
     cariPesanan(notaOtomatis);
   }
