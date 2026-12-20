@@ -1,7 +1,9 @@
 const STORAGE_KEY = "kabarjasa_demo_pesanan_v1";
+const DRAFT_STORAGE_KEY = "kabarjasa_demo_draft_v1";
 const NOMOR_WA_DEMO = "6280000000000";
 const modalUpdate = new bootstrap.Modal(document.getElementById("modalUpdate"));
 let semuaData = [];
+let draftAktifKode = "";
 
 const imgKosong = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect fill='%23E3ECE7' width='100' height='100'/%3E%3C/svg%3E";
 
@@ -43,6 +45,14 @@ const DATA_AWAL_DEMO = [
   }
 ];
 
+function escapeHtml(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function muatStorage() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -67,9 +77,91 @@ function simpanStorage(listData) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(terurut));
   } catch (err) {
-    // Jika foto base64 terlalu besar untuk kuota localStorage browser, simpan tanpa foto baru
     throw new Error("Penyimpanan browser penuh (coba gunakan foto yang lebih kecil).");
   }
+}
+
+function muatDraftStorage() {
+  try {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    const parsed = JSON.parse(raw || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function simpanDraftStorage(listDraft) {
+  try {
+    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(listDraft));
+  } catch (_) {}
+}
+
+function hapusDraftByKode(kodeDraft) {
+  if (!kodeDraft) return;
+  const sisa = muatDraftStorage().filter((d) => d.kode_draft !== kodeDraft);
+  simpanDraftStorage(sisa);
+  if (draftAktifKode === kodeDraft) draftAktifKode = "";
+  renderDraftDemo();
+}
+
+function isiFormDariDraft(draft) {
+  if (!draft) return;
+  draftAktifKode = draft.kode_draft || "";
+
+  const selectKat = document.getElementById("kategoriUsaha");
+  if (selectKat && LABEL_KATEGORI[draft.prefix_nota]) {
+    selectKat.value = draft.prefix_nota;
+  }
+
+  const inputNama = document.getElementById("namaPelanggan");
+  if (inputNama) inputNama.value = draft.nama_pelanggan || "";
+
+  const inputWa = document.getElementById("noWa");
+  if (inputWa) inputWa.value = draft.no_wa || "";
+
+  const inputBarang = document.getElementById("namaBarang");
+  if (inputBarang) inputBarang.value = draft.layanan || "";
+
+  const infoEl = document.getElementById("infoDraftAktif");
+  if (infoEl) {
+    infoEl.textContent = `Mengisi form dari draf ${draft.kode_draft} (${draft.kategori_utama} — ${draft.layanan}). Tinggal cek foto/catatan lalu klik Simpan Pesanan.`;
+    infoEl.classList.remove("d-none");
+  }
+
+  document.getElementById("formTambah")?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function renderDraftDemo() {
+  const container = document.getElementById("daftarDraftDemo");
+  if (!container) return;
+
+  const daftarDraft = muatDraftStorage();
+  if (daftarDraft.length === 0) {
+    container.innerHTML = `<div class="text-muted small py-2">Belum ada draf permintaan dari beranda demo.</div>`;
+    return;
+  }
+
+  container.innerHTML = daftarDraft
+    .map((draft) => {
+      const aktif = draft.kode_draft === draftAktifKode ? "border-success bg-light" : "";
+      return `
+        <div class="border rounded-3 p-2 p-md-3 mb-2 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 ${aktif}">
+          <div class="small">
+            <span class="fw-bold">${escapeHtml(draft.kode_draft)}</span>
+            <span class="badge bg-secondary ms-1">${escapeHtml(draft.kategori_utama)}</span>
+            <div class="text-muted">
+              ${escapeHtml(draft.layanan)} • <strong>${escapeHtml(draft.nama_pelanggan)}</strong> • WA: ${escapeHtml(draft.no_wa)}
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sage btn-sm text-nowrap btn-pakai-draft" data-kode="${escapeHtml(draft.kode_draft)}">Isi ke Form</button>
+            <button type="button" class="btn btn-outline-danger btn-sm text-nowrap btn-tolak-draft" data-kode="${escapeHtml(draft.kode_draft)}">Hapus</button>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
 }
 
 function sinkronTampilan() {
@@ -84,6 +176,7 @@ function sinkronTampilan() {
       })
     : semuaData;
   renderDaftar(hasilFilter);
+  renderDraftDemo();
 }
 
 function prosesFotoRingan(file) {
@@ -128,6 +221,24 @@ function deteksiKategori(item) {
   return LABEL_KATEGORI.SRV;
 }
 
+document.getElementById("daftarDraftDemo")?.addEventListener("click", (e) => {
+  const btnPakai = e.target.closest(".btn-pakai-draft");
+  if (btnPakai) {
+    const kode = btnPakai.getAttribute("data-kode");
+    const draft = muatDraftStorage().find((d) => d.kode_draft === kode);
+    isiFormDariDraft(draft);
+    return;
+  }
+
+  const btnTolak = e.target.closest(".btn-tolak-draft");
+  if (btnTolak) {
+    const kode = btnTolak.getAttribute("data-kode");
+    if (confirm(`Hapus draf ${kode} dari antrean demo?`)) {
+      hapusDraftByKode(kode);
+    }
+  }
+});
+
 document.getElementById("formTambah").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = document.getElementById("btnSimpanBaru");
@@ -169,6 +280,12 @@ document.getElementById("formTambah").addEventListener("submit", async (e) => {
     const daftarTerbaru = muatStorage().filter((d) => d.kode_nota !== kodeNota);
     daftarTerbaru.push(pesananBaru);
     simpanStorage(daftarTerbaru);
+
+    if (draftAktifKode) {
+      hapusDraftByKode(draftAktifKode);
+    }
+
+    document.getElementById("infoDraftAktif")?.classList.add("d-none");
     sinkronTampilan();
 
     document.getElementById("formTambah").reset();
@@ -235,16 +352,16 @@ function renderDaftar(dataList) {
             <img src="${thumb}" class="thumb-img" alt="Foto">
             <div class="overflow-hidden">
               <div class="d-flex align-items-center gap-2 flex-wrap">
-                <span class="fw-bold">${item.kode_nota} — ${item.nama_pelanggan}</span>
-                <span class="badge ${badgeColor}">${item.status}</span>
+                <span class="fw-bold">${escapeHtml(item.kode_nota)} — ${escapeHtml(item.nama_pelanggan)}</span>
+                <span class="badge ${badgeColor}">${escapeHtml(item.status)}</span>
               </div>
-              <span class="small text-muted d-block text-truncate">${labelKategori} • ${item.nama_barang}</span>
+              <span class="small text-muted d-block text-truncate">${escapeHtml(labelKategori)} • ${escapeHtml(item.nama_barang)}</span>
             </div>
           </div>
           <div class="d-flex gap-2">
-            <button type="button" class="btn btn-outline-success btn-sm w-100 text-nowrap btn-wa" data-id="${item.kode_nota}">Kirim WA</button>
-            <button type="button" class="btn btn-outline-dark btn-sm w-100 text-nowrap btn-edit" data-id="${item.kode_nota}">Update Detail</button>
-            <button type="button" class="btn btn-outline-danger btn-sm w-100 text-nowrap btn-hapus" data-id="${item.kode_nota}" data-nama="${item.nama_pelanggan}">Hapus</button>
+            <button type="button" class="btn btn-outline-success btn-sm w-100 text-nowrap btn-wa" data-id="${escapeHtml(item.kode_nota)}">Kirim WA</button>
+            <button type="button" class="btn btn-outline-dark btn-sm w-100 text-nowrap btn-edit" data-id="${escapeHtml(item.kode_nota)}">Update Detail</button>
+            <button type="button" class="btn btn-outline-danger btn-sm w-100 text-nowrap btn-hapus" data-id="${escapeHtml(item.kode_nota)}" data-nama="${escapeHtml(item.nama_pelanggan)}">Hapus</button>
           </div>
         </div>
       `;
@@ -354,5 +471,14 @@ document.getElementById("btnResetDemo")?.addEventListener("click", () => {
   }
 });
 
-// Muat data awal saat halaman dibuka
+// Muat data awal & cek parameter ?draft= dari cek.html / beranda
 sinkronTampilan();
+
+const paramsAdmin = new URLSearchParams(window.location.search);
+const kodeDraftUrl = (paramsAdmin.get("draft") || "").trim().toUpperCase();
+if (kodeDraftUrl) {
+  const draftCocok = muatDraftStorage().find(
+    (d) => String(d.kode_draft || "").toUpperCase() === kodeDraftUrl
+  );
+  if (draftCocok) isiFormDariDraft(draftCocok);
+}
