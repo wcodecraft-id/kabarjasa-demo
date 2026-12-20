@@ -164,31 +164,19 @@
     .service-select-card.is-selected .service-picked-badge {
       display: inline-block;
     }
-    .other-chip-btn {
-      border: 1px solid #B9C9C0;
-      background: #FFFFFF;
-      color: #2F4237;
+    .detail-draft-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #C6D6CD;
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(61, 82, 69, 0.09);
+    }
+    .prefix-pill {
+      background-color: #E3ECE7;
+      color: #3D5245;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
       border-radius: 999px;
-      padding: 7px 16px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .other-chip-btn.is-selected {
-      background: #3D5245;
-      color: #FFFFFF;
-      border-color: #3D5245;
-    }
-    .sub-radio-pill .btn {
-      font-size: 0.8rem;
-      border-radius: 999px;
-      padding: 5px 12px;
-    }
-    .selection-summary-box {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #C9D8CF;
-      border-radius: 16px;
-      box-shadow: 0 8px 22px rgba(61, 82, 69, 0.08);
     }
 
     .step-badge {
@@ -201,19 +189,6 @@
      justify-content: center;
      font-weight: bold;
      box-shadow: 0 4px 10px rgba(91, 122, 103, 0.25);
-    }
-    .icon-box {
-     width: 48px;
-     height: 48px;
-     border-radius: 14px;
-     display: inline-flex;
-     align-items: center;
-     justify-content: center;
-    }
-    .icon-box img {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
     }
 
     .service-img {
@@ -352,12 +327,12 @@
     <div class="text-center mb-4">
       <h5 class="fw-bold" style="color: #2F4237;">Fleksibel untuk Berbagai Jenis Usaha Jasa</h5>
       <p class="small mb-1" style="color: #52665B;">Dapat disesuaikan untuk UMKM maupun bengkel spesialis.</p>
-      <p class="small mb-0 fw-semibold" style="color: #3D5245;">Klik salah satu kartu untuk memilih konteks contoh demo:</p>
+      <p class="small mb-0 fw-semibold" style="color: #3D5245;">Klik salah satu kartu untuk membuka detail pilihan &amp; draf permintaan demo:</p>
     </div>
 
     <div class="row g-3 g-md-4" id="serviceCardsGrid">
       <div class="col-6 col-md-3">
-        <div class="glass-card service-select-card overflow-hidden text-center h-100" role="radio" tabindex="0" aria-checked="false" data-key="servis_bengkel" data-label="Servis & Bengkel" data-sample="SRV-102" data-hint="Contoh alur: admin mencatat unit masuk, unggah foto pengecekan, lalu kirim progres ke WhatsApp.">
+        <div class="glass-card service-select-card overflow-hidden text-center h-100" role="radio" tabindex="0" aria-checked="false" data-key="SRV" data-label="Servis & Bengkel" data-sample="SRV-102">
           <span class="service-picked-badge">&#10003; Dipilih</span>
           <img src="https://images.unsplash.com/photo-1730389433457-dc2f357d8a46?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" class="service-img" alt="Servis & Bengkel">
           <div class="p-3">
@@ -367,7 +342,7 @@
         </div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="glass-card service-select-card overflow-hidden text-center h-100" role="radio" tabindex="0" aria-checked="false" data-key="laundry_sepatu" data-label="Laundry & Cuci Sepatu" data-sample="PRT-101" data-hint="Contoh alur: admin mencatat kondisi awal barang, update foto proses cuci, lalu kabari siap ambil.">
+        <div class="glass-card service-select-card overflow-hidden text-center h-100" role="radio" tabindex="0" aria-checked="false" data-key="LND" data-label="Laundry & Cuci Sepatu" data-sample="PRT-101">
           <span class="service-picked-badge">&#10003; Dipilih</span>
           <img src="https://images.unsplash.com/photo-1615441210624-0e152ee86117?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" class="service-img" alt="Laundry & Cuci Sepatu">
           <div class="p-3">
@@ -377,7 +352,7 @@
         </div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="glass-card service-select-card overflow-hidden text-center h-100" role="radio" tabindex="0" aria-checked="false" data-key="jahit_konveksi" data-label="Jahit & Konveksi" data-sample="PRT-101" data-hint="Contoh alur: admin rekap batch pesanan, foto fitting/sablon, lalu kirim tautan progres.">
+        <div class="glass-card service-select-card overflow-hidden text-center h-100" role="radio" tabindex="0" aria-checked="false" data-key="JHT" data-label="Jahit & Konveksi" data-sample="PRT-101">
           <span class="service-picked-badge">&#10003; Dipilih</span>
           <img src="https://images.unsplash.com/photo-1642693252481-0af33a3f8c99?q=80&w=1127&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" class="service-img" alt="Jahit & Konveksi">
           <div class="p-3">
@@ -387,7 +362,7 @@
         </div>
       </div>
       <div class="col-6 col-md-3">
-        <div class="glass-card service-select-card overflow-hidden text-center h-100" role="radio" tabindex="0" aria-checked="false" data-key="studio_percetakan" data-label="Studio & Percetakan" data-sample="PRT-101" data-hint="Contoh alur: admin menyiapkan kode nota, cek detail/foto pengerjaan, lalu kirim kabar progres ke WhatsApp.">
+        <div class="glass-card service-select-card overflow-hidden text-center h-100" role="radio" tabindex="0" aria-checked="false" data-key="PRT" data-label="Studio & Percetakan" data-sample="PRT-101">
           <span class="service-picked-badge">&#10003; Dipilih</span>
           <img src="https://images.unsplash.com/photo-1677110496767-bcd33a348bb9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" class="service-img" alt="Studio & Percetakan">
           <div class="p-3">
@@ -398,48 +373,50 @@
       </div>
     </div>
 
-    <div class="text-center mt-3">
-      <button type="button" id="btnPilihLainnya" class="other-chip-btn" aria-pressed="false">
-        + Lainnya (Tulis Jasa Lain)
-      </button>
-    </div>
-
-    <!-- Panel ringkas otomatis setelah klik kartu / Lainnya -->
-    <div id="panelPilihanJasa" class="selection-summary-box p-3 p-md-4 mt-3 d-none">
-      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+    <!-- Form detail pilihan demo (muncul otomatis setelah klik kartu) -->
+    <div id="panelDetailJasa" class="detail-draft-box p-3 p-md-4 mt-4 d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom pb-2 mb-3">
         <div>
           <small class="text-muted d-block">Detail Pilihan Demo</small>
-          <strong id="labelJasaTerpilih" style="color: #2F4237;">-</strong>
+          <h6 class="fw-bold mb-0" id="judulDetailJasa" style="color: #2F4237;">&#10003; Dipilih: -</h6>
         </div>
-        <button type="button" id="btnResetJasa" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.76rem;">Reset</button>
-      </div>
-
-      <p id="hintJasaTerpilih" class="small text-muted mb-3"></p>
-
-      <!-- Input singkat khusus opsi Lainnya -->
-      <div id="wrapInputLainnya" class="mb-3 d-none">
-        <label for="inputJasaLainnya" class="form-label small fw-semibold mb-1" style="color: #3D5245;">Jenis jasa lainnya</label>
-        <input type="text" id="inputJasaLainnya" class="form-control form-control-sm" maxlength="80" placeholder="Contoh: Cuci sofa, servis jam tangan, framing custom...">
-      </div>
-
-      <!-- Radio sub-kebutuhan (opsional, ringan) -->
-      <div class="mb-3">
-        <small class="text-muted d-block mb-1">Kebutuhan konteks (opsional):</small>
-        <div class="d-flex flex-wrap gap-2 sub-radio-pill" id="subKebutuhanGroup">
-          <input type="radio" class="btn-check" name="subKebutuhan" id="subCek" value="Cek progres & foto nota" checked>
-          <label class="btn btn-outline-sage" for="subCek">Cek progres &amp; foto nota</label>
-
-          <input type="radio" class="btn-check" name="subKebutuhan" id="subEstimasi" value="Estimasi waktu & batch">
-          <label class="btn btn-outline-sage" for="subEstimasi">Estimasi waktu &amp; batch</label>
-
-          <input type="radio" class="btn-check" name="subKebutuhan" id="subLainnya" value="Lainnya">
-          <label class="btn btn-outline-sage" for="subLainnya">Lainnya</label>
+        <div class="d-flex align-items-center gap-2">
+          <span class="prefix-pill" id="previewPrefixNota">Nota: SRV-...</span>
+          <button type="button" id="btnTutupDetail" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.76rem;">Tutup</button>
         </div>
       </div>
 
-      <a id="btnLanjutCekNota" href="cek.html" class="btn btn-sage w-100 fw-semibold">
-        Lanjut ke Cek Nota dengan Jasa Terpilih &rarr;
-      </a>
+      <form id="formDraftDemo">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold mb-2" style="color: #3D5245;">Pilih kategori layanan (radio)</label>
+          <div id="opsiRadioSub" class="row g-2"></div>
+        </div>
+
+        <div id="wrapSubLainnya" class="mb-3 d-none">
+          <label for="inputSubLainnya" class="form-label small fw-semibold mb-1" style="color: #3D5245;">Tulis jenis layanan lainnya</label>
+          <input type="text" id="inputSubLainnya" class="form-control form-control-sm" maxlength="80" placeholder="Contoh: Servis dispenser, cuci sofa, bordir logo...">
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-sm-6">
+            <label for="inputNamaDraft" class="form-label small fw-semibold mb-1" style="color: #3D5245;">Nama</label>
+            <input type="text" id="inputNamaDraft" class="form-control form-control-sm" placeholder="Nama pelanggan" required>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label for="inputWaDraft" class="form-label small fw-semibold mb-1" style="color: #3D5245;">No. WhatsApp</label>
+            <input type="tel" id="inputWaDraft" class="form-control form-control-sm" placeholder="Contoh: 081234567890" required>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+          <button type="submit" class="btn btn-sage fw-semibold px-4">Kirim Draf ke Admin (Demo)</button>
+          <a id="linkContohNota" href="cek.html?nota=SRV-102" class="small text-decoration-none fw-semibold" style="color: #3D5245;">
+            Sudah punya nota? Lihat contoh <span id="teksContohNota">SRV-102</span> &rarr;
+          </a>
+        </div>
+
+        <div id="statusDraftDemo" class="alert alert-success py-2 px-3 small mt-3 mb-0 d-none"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -491,144 +468,152 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'kabarjasa_demo_prefill';
-  const cards = Array.from(document.querySelectorAll('.service-select-card'));
-  const btnLainnya = document.getElementById('btnPilihLainnya');
-  const panelPilihan = document.getElementById('panelPilihanJasa');
-  const labelTerpilih = document.getElementById('labelJasaTerpilih');
-  const hintTerpilih = document.getElementById('hintJasaTerpilih');
-  const wrapLainnya = document.getElementById('wrapInputLainnya');
-  const inputLainnya = document.getElementById('inputJasaLainnya');
-  const btnReset = document.getElementById('btnResetJasa');
-  const btnLanjut = document.getElementById('btnLanjutCekNota');
+  const DRAFT_STORAGE_KEY = "kabarjasa_demo_draft_v1";
 
-  let currentSelection = null;
+  const SUB_KATEGORI = {
+    SRV: {
+      prefix: "SRV",
+      sampleNota: "SRV-102",
+      options: ["Servis HP", "Servis Laptop", "Servis Kulkas", "Servis TV", "Lainnya"]
+    },
+    LND: {
+      prefix: "LND",
+      sampleNota: "PRT-101",
+      options: ["Laundry Kiloan", "Cuci Sepatu", "Cuci Tas & Topi", "Cuci Helm", "Lainnya"]
+    },
+    JHT: {
+      prefix: "JHT",
+      sampleNota: "PRT-101",
+      options: ["Permak Pakaian", "Seragam Custom", "Sablon Kaos", "Ganti Resleting", "Lainnya"]
+    },
+    PRT: {
+      prefix: "PRT",
+      sampleNota: "PRT-101",
+      options: ["Cetak Banner", "Undangan", "Bingkai & Foto", "Brosur & Stiker", "Lainnya"]
+    }
+  };
 
-  function getSelectedSub() {
-    const checked = document.querySelector('input[name="subKebutuhan"]:checked');
-    return checked ? checked.value : 'Cek progres & foto nota';
+  const cards = Array.from(document.querySelectorAll(".service-select-card"));
+  const panelDetail = document.getElementById("panelDetailJasa");
+  const judulDetail = document.getElementById("judulDetailJasa");
+  const previewPrefix = document.getElementById("previewPrefixNota");
+  const opsiRadioSub = document.getElementById("opsiRadioSub");
+  const wrapSubLainnya = document.getElementById("wrapSubLainnya");
+  const inputSubLainnya = document.getElementById("inputSubLainnya");
+  const linkContohNota = document.getElementById("linkContohNota");
+  const teksContohNota = document.getElementById("teksContohNota");
+  const statusDraft = document.getElementById("statusDraftDemo");
+
+  let activeCategory = null;
+
+  function toggleSubLainnya() {
+    const selected = document.querySelector('input[name="subKategoriRadio"]:checked');
+    const isOther = selected && selected.value === "Lainnya";
+    wrapSubLainnya.classList.toggle("d-none", !isOther);
+    if (isOther) inputSubLainnya.focus();
   }
 
-  function syncLinkAndStorage() {
-    if (!currentSelection) {
-      btnLanjut.href = 'cek.html';
-      return;
-    }
+  function renderSubRadios(key) {
+    const cfg = SUB_KATEGORI[key] || SUB_KATEGORI.SRV;
+    opsiRadioSub.innerHTML = "";
 
-    const isOther = currentSelection.key === 'lainnya';
-    const customLabel = (inputLainnya.value || '').trim();
-    const displayLabel = isOther ? (customLabel || 'Lainnya') : currentSelection.label;
-    const sub = getSelectedSub();
-
-    const payload = {
-      key: currentSelection.key,
-      label: displayLabel,
-      isOther,
-      sampleNota: currentSelection.sample || 'PRT-101',
-      subKebutuhan: sub,
-      updatedAt: Date.now()
-    };
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch (_) {}
-
-    const params = new URLSearchParams({
-      jasa: currentSelection.key,
-      sub: sub
+    cfg.options.forEach((opt, idx) => {
+      const id = `subOpt_${key}_${idx}`;
+      const col = document.createElement("div");
+      col.className = "col-6 col-sm-4";
+      col.innerHTML = `
+        <div class="form-check bg-light border rounded-3 px-3 py-2 h-100">
+          <input class="form-check-input" type="radio" name="subKategoriRadio" id="${id}" value="${opt}" ${idx === 0 ? "checked" : ""}>
+          <label class="form-check-label small fw-medium w-100" for="${id}" style="cursor:pointer;">${opt}</label>
+        </div>
+      `;
+      opsiRadioSub.appendChild(col);
     });
-    if (isOther && customLabel) {
-      params.set('lainnya', customLabel);
-    } else if (payload.sampleNota) {
-      params.set('sample', payload.sampleNota);
-    }
 
-    btnLanjut.href = `cek.html?${params.toString()}`;
-    labelTerpilih.innerHTML = `&#10003; Dipilih: ${escapeHtml(displayLabel)}`;
-  }
+    opsiRadioSub.querySelectorAll('input[name="subKategoriRadio"]').forEach((radio) => {
+      radio.addEventListener("change", toggleSubLainnya);
+    });
 
-  function escapeHtml(text) {
-    return String(text)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    inputSubLainnya.value = "";
+    toggleSubLainnya();
   }
 
   function selectCard(cardEl) {
+    const key = cardEl.dataset.key;
+    const label = cardEl.dataset.label;
+    const cfg = SUB_KATEGORI[key] || SUB_KATEGORI.SRV;
+
     cards.forEach((c) => {
       const active = c === cardEl;
-      c.classList.toggle('is-selected', active);
-      c.setAttribute('aria-checked', String(active));
+      c.classList.toggle("is-selected", active);
+      c.setAttribute("aria-checked", String(active));
     });
 
-    btnLainnya.classList.remove('is-selected');
-    btnLainnya.setAttribute('aria-pressed', 'false');
-    wrapLainnya.classList.add('d-none');
+    activeCategory = { key, label, prefix: cfg.prefix, sampleNota: cfg.sampleNota };
+    judulDetail.innerHTML = `&#10003; Dipilih: ${label}`;
+    previewPrefix.textContent = `Nota: ${cfg.prefix}-...`;
+    linkContohNota.href = `cek.html?nota=${encodeURIComponent(cfg.sampleNota)}`;
+    teksContohNota.textContent = cfg.sampleNota;
+    statusDraft.classList.add("d-none");
 
-    currentSelection = {
-      key: cardEl.dataset.key,
-      label: cardEl.dataset.label,
-      sample: cardEl.dataset.sample
-    };
-
-    hintTerpilih.textContent = cardEl.dataset.hint;
-    panelPilihan.classList.remove('d-none');
-    syncLinkAndStorage();
-  }
-
-  function selectOther() {
-    cards.forEach((c) => {
-      c.classList.remove('is-selected');
-      c.setAttribute('aria-checked', 'false');
-    });
-
-    btnLainnya.classList.add('is-selected');
-    btnLainnya.setAttribute('aria-pressed', 'true');
-    wrapLainnya.classList.remove('d-none');
-
-    currentSelection = {
-      key: 'lainnya',
-      label: 'Lainnya',
-      sample: 'PRT-101'
-    };
-
-    hintTerpilih.textContent = 'Contoh alur: tulis jenis jasa Anda, lalu bawa konteks ini sebagai filter contoh di halaman Cek Nota.';
-    panelPilihan.classList.remove('d-none');
-    syncLinkAndStorage();
-    inputLainnya.focus();
-  }
-
-  function resetSelection() {
-    currentSelection = null;
-    cards.forEach((c) => {
-      c.classList.remove('is-selected');
-      c.setAttribute('aria-checked', 'false');
-    });
-    btnLainnya.classList.remove('is-selected');
-    btnLainnya.setAttribute('aria-pressed', 'false');
-    wrapLainnya.classList.add('d-none');
-    inputLainnya.value = '';
-    panelPilihan.classList.add('d-none');
-    btnLanjut.href = 'cek.html';
-    try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    renderSubRadios(key);
+    panelDetail.classList.remove("d-none");
   }
 
   cards.forEach((card) => {
-    card.addEventListener('click', () => selectCard(card));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+    card.addEventListener("click", () => selectCard(card));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         selectCard(card);
       }
     });
   });
 
-  btnLainnya.addEventListener('click', selectOther);
-  btnReset.addEventListener('click', resetSelection);
-  inputLainnya.addEventListener('input', syncLinkAndStorage);
-  document.querySelectorAll('input[name="subKebutuhan"]').forEach((r) => {
-    r.addEventListener('change', syncLinkAndStorage);
+  document.getElementById("btnTutupDetail").addEventListener("click", () => {
+    panelDetail.classList.add("d-none");
+    cards.forEach((c) => {
+      c.classList.remove("is-selected");
+      c.setAttribute("aria-checked", "false");
+    });
+    activeCategory = null;
+  });
+
+  document.getElementById("formDraftDemo").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!activeCategory) return;
+
+    const checked = document.querySelector('input[name="subKategoriRadio"]:checked');
+    const pilihanSub = checked ? checked.value : "Lainnya";
+    const teksLainnya = inputSubLainnya.value.trim();
+    const layananFinal = pilihanSub === "Lainnya" ? (teksLainnya || "Lainnya") : pilihanSub;
+
+    const nama = document.getElementById("inputNamaDraft").value.trim();
+    const wa = document.getElementById("inputWaDraft").value.trim();
+    const kodeDraft = `${activeCategory.prefix}-DRAFT-${String(Date.now()).slice(-4)}`;
+
+    const draftItem = {
+      kode_draft: kodeDraft,
+      prefix_nota: activeCategory.prefix,
+      kategori_utama: activeCategory.label,
+      layanan: layananFinal,
+      nama_pelanggan: nama,
+      no_wa: wa,
+      status_draft: "Menunggu Verifikasi Admin",
+      waktu_buat: Date.now()
+    };
+
+    try {
+      const existing = JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY) || "[]");
+      const list = Array.isArray(existing) ? existing : [];
+      list.unshift(draftItem);
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {}
+
+    statusDraft.textContent = `Draf ${kodeDraft} (${activeCategory.label} — ${layananFinal}) untuk ${nama} tersimpan di antrean demo lokal.`;
+    statusDraft.classList.remove("d-none");
+    document.getElementById("formDraftDemo").reset();
+    renderSubRadios(activeCategory.key);
   });
 
   // Widget CS
