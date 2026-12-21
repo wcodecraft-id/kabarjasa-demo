@@ -1,6 +1,6 @@
 const STORAGE_KEY = "kabarjasa_demo_pesanan_v1";
 const DRAFT_STORAGE_KEY = "kabarjasa_demo_draft_v1";
-const NOMOR_WA_DEMO = "6280000000000";
+const NOMOR_WA_DEMO = "080000000000";
 const modalUpdate = new bootstrap.Modal(document.getElementById("modalUpdate"));
 let semuaData = [];
 let draftAktifKode = "";
@@ -332,9 +332,9 @@ function formatNoWa(no) {
   if (!no) return "";
   let bersih = String(no).replace(/\D/g, "");
   if (bersih.startsWith("0")) {
-    bersih = "62" + bersih.slice(1);
+    bersih = "08" + bersih.slice(1);
   }
-  if (!bersih.startsWith("62") || bersih.length < 10 || bersih.length > 15) {
+  if (!bersih.startsWith("08") || bersih.length < 10 || bersih.length > 15) {
     return "";
   }
   return bersih;
