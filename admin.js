@@ -288,7 +288,7 @@ document.getElementById("formTambah").addEventListener("submit", async (e) => {
 
     const noWaValid = formatNoWa(document.getElementById("noWa").value);
     if (!noWaValid) {
-      alert("Nomor WhatsApp tidak valid. Gunakan format 628... atau 08... (10–15 digit).");
+      alert("Nomor WhatsApp tidak valid. Gunakan format 08... (10–15 digit).");
       btn.disabled = false;
       btn.textContent = "Simpan Pesanan";
       return;
