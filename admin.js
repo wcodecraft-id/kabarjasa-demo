@@ -18,20 +18,6 @@ function buatDataAwalDemo() {
   const sekarang = Date.now();
   return [
     {
-      kode_nota: "SRV-102",
-      kategori_usaha: "SRV",
-      nama_kategori: LABEL_KATEGORI.SRV,
-      nama_pelanggan: "Pelanggan Demo",
-      no_wa: NOMOR_WA_DEMO,
-      nama_barang: "Servis Laptop — Bersih Kipas & Pasta",
-      status: "Siap Diambil",
-      catatan_teknisi: "Sudah selesai dites dan siap diambil di kasir.",
-      foto_before: "",
-      foto_proses: "",
-      foto_after: "",
-      waktu_buat: sekarang - 3600000
-    },
-    {
       kode_nota: "PRT-101",
       kategori_usaha: "PRT",
       nama_kategori: LABEL_KATEGORI.PRT,
@@ -44,6 +30,20 @@ function buatDataAwalDemo() {
       foto_proses: "",
       foto_after: "",
       waktu_buat: sekarang - 7200000
+    },
+    {
+      kode_nota: "SRV-102",
+      kategori_usaha: "SRV",
+      nama_kategori: LABEL_KATEGORI.SRV,
+      nama_pelanggan: "Pelanggan Demo",
+      no_wa: NOMOR_WA_DEMO,
+      nama_barang: "Servis Laptop — Bersih Kipas & Pasta",
+      status: "Siap Diambil",
+      catatan_teknisi: "Sudah selesai dites dan siap diambil di kasir.",
+      foto_before: "",
+      foto_proses: "",
+      foto_after: "",
+      waktu_buat: sekarang - 3600000
     }
   ];
 }
