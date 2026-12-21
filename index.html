@@ -280,7 +280,7 @@
       <p class="small fs-md-6 mb-0" style="color: #F2F6F4; line-height: 1.65;">
         Pantau perkembangan pengerjaan barang dan layanan secara langsung melalui bukti foto tahap
         <strong>Awal, Proses, dan Hasil Akhir</strong> tanpa perlu menanyakan status berulang kali.
-        Data demo tersimpan lokal di browser perangkat Anda (contoh nota awal: <strong>PRT-101</strong> &amp; <strong>SRV-102</strong>).
+        Data demo tersimpan lokal di browser perangkat ini (contoh nota awal: <strong>PRT-101</strong>, <strong>SRV-102</strong>, <strong>LND-103</strong>, &amp; <strong>JHT-104</strong>).
       </p>
     </div>
   </div>
@@ -325,7 +325,7 @@
     <div class="text-center mb-4">
       <h5 class="fw-bold" style="color: #2F4237;">Fleksibel untuk Berbagai Jenis Usaha Jasa</h5>
       <p class="small mb-1" style="color: #52665B;">Dapat disesuaikan untuk UMKM maupun bengkel spesialis.</p>
-      <p class="small mb-0 fw-semibold" style="color: #3D5245;">Klik salah satu kartu untuk memilih layanan &amp; kirim draf demo:</p>
+      <p class="small mb-0 fw-semibold" style="color: #3D5245;">Klik salah satu kartu untuk memilih layanan &amp; kirim permintaan demo:</p>
     </div>
 
     <div class="row g-3 g-md-4" id="serviceCardsGrid">
@@ -407,8 +407,8 @@
         </div>
 
         <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
-          <button type="submit" class="btn btn-sage fw-semibold px-4">Kirim Draf ke Admin (Demo)</button>
-          <span class="small text-muted">Kode nota resmi terbit setelah diproses di Dasbor Admin.</span>
+          <button type="submit" class="btn btn-sage fw-semibold px-4">Kirim Permintaan (Demo)</button>
+          <span class="small text-muted">Tersimpan di browser ini; kode nota resmi terbit di Dasbor Admin.</span>
         </div>
 
         <div id="statusDraftDemo" class="alert alert-success py-2 px-3 small mt-3 mb-0 d-none"></div>
@@ -598,7 +598,7 @@
       localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(list));
     } catch (_) {}
 
-    statusDraft.textContent = `Draf ${kodeDraft} (${activeCategory.label} — ${layananFinal}) untuk ${nama} tersimpan di antrean demo. Admin dapat mengisinya ke form di Dasbor Admin.`;
+    statusDraft.textContent = `Permintaan ${kodeDraft} (${activeCategory.label} — ${layananFinal}) atas nama ${nama} sudah masuk ke antrean demo di browser ini. Nota resmi akan diterbitkan setelah diproses di Dasbor Admin.`;
     statusDraft.classList.remove("d-none");
     document.getElementById("formDraftDemo").reset();
     renderSubRadios(activeCategory.key);
