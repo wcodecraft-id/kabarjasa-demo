@@ -42,6 +42,34 @@ const DATA_AWAL_DEMO = [
     foto_proses: "",
     foto_after: "",
     waktu_buat: Date.now() - 7200000
+  },
+  {
+    kode_nota: "LND-103",
+    kategori_usaha: "LND",
+    nama_kategori: LABEL_KATEGORI.LND,
+    nama_pelanggan: "Pelanggan Demo",
+    no_wa: NOMOR_WA_DEMO,
+    nama_barang: "Cuci Sepatu Suede & Tas",
+    status: "Diproses",
+    catatan_teknisi: "Tahap pengeringan terkontrol (simulasi demo).",
+    foto_before: "",
+    foto_proses: "",
+    foto_after: "",
+    waktu_buat: Date.now() - 5400000
+  },
+  {
+    kode_nota: "JHT-104",
+    kategori_usaha: "JHT",
+    nama_kategori: LABEL_KATEGORI.JHT,
+    nama_pelanggan: "Pelanggan Demo",
+    no_wa: NOMOR_WA_DEMO,
+    nama_barang: "Permak Celana & Sablon Custom",
+    status: "Diterima",
+    catatan_teknisi: "Antrean jahit masuk (simulasi demo).",
+    foto_before: "",
+    foto_proses: "",
+    foto_after: "",
+    waktu_buat: Date.now() - 6300000
   }
 ];
 
@@ -101,7 +129,10 @@ function hapusDraftByKode(kodeDraft) {
   if (!kodeDraft) return;
   const sisa = muatDraftStorage().filter((d) => d.kode_draft !== kodeDraft);
   simpanDraftStorage(sisa);
-  if (draftAktifKode === kodeDraft) draftAktifKode = "";
+  if (draftAktifKode === kodeDraft) {
+    draftAktifKode = "";
+    document.getElementById("infoDraftAktif")?.classList.add("d-none");
+  }
   renderDraftDemo();
 }
 
@@ -118,17 +149,18 @@ function isiFormDariDraft(draft) {
   if (inputNama) inputNama.value = draft.nama_pelanggan || "";
 
   const inputWa = document.getElementById("noWa");
-  if (inputWa) inputWa.value = draft.no_wa || "";
+  if (inputWa) inputWa.value = formatNoWa(draft.no_wa) || draft.no_wa || "";
 
   const inputBarang = document.getElementById("namaBarang");
   if (inputBarang) inputBarang.value = draft.layanan || "";
 
   const infoEl = document.getElementById("infoDraftAktif");
   if (infoEl) {
-    infoEl.textContent = `Mengisi form dari draf ${draft.kode_draft} (${draft.kategori_utama} — ${draft.layanan}). Tinggal cek foto/catatan lalu klik Simpan Pesanan.`;
+    infoEl.textContent = `Form terisi dari ${draft.kode_draft} (${draft.kategori_utama} — ${draft.layanan}). Cek foto/catatan lalu klik Simpan Pesanan.`;
     infoEl.classList.remove("d-none");
   }
 
+  renderDraftDemo();
   document.getElementById("formTambah")?.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
@@ -138,7 +170,7 @@ function renderDraftDemo() {
 
   const daftarDraft = muatDraftStorage();
   if (daftarDraft.length === 0) {
-    container.innerHTML = `<div class="text-muted small py-2">Belum ada draf permintaan dari beranda demo.</div>`;
+    container.innerHTML = `<div class="text-muted small py-2">Belum ada draf permintaan dari beranda.</div>`;
     return;
   }
 
@@ -233,7 +265,7 @@ document.getElementById("daftarDraftDemo")?.addEventListener("click", (e) => {
   const btnTolak = e.target.closest(".btn-tolak-draft");
   if (btnTolak) {
     const kode = btnTolak.getAttribute("data-kode");
-    if (confirm(`Hapus draf ${kode} dari antrean demo?`)) {
+    if (confirm(`Hapus draf ${kode} dari antrean?`)) {
       hapusDraftByKode(kode);
     }
   }
@@ -285,11 +317,9 @@ document.getElementById("formTambah").addEventListener("submit", async (e) => {
       hapusDraftByKode(draftAktifKode);
     }
 
-    document.getElementById("infoDraftAktif")?.classList.add("d-none");
     sinkronTampilan();
-
     document.getElementById("formTambah").reset();
-    alert("Pesanan berhasil disimpan (mode demo lokal) dengan Kode Nota: " + kodeNota);
+    alert("Pesanan berhasil disimpan dengan Kode Nota: " + kodeNota);
   } catch (err) {
     alert("Gagal menyimpan: " + err.message);
   } finally {
@@ -471,7 +501,7 @@ document.getElementById("btnResetDemo")?.addEventListener("click", () => {
   }
 });
 
-// Muat data awal & cek parameter ?draft= dari cek.html / beranda
+// Muat data awal & cek parameter ?draft= jika ada
 sinkronTampilan();
 
 const paramsAdmin = new URLSearchParams(window.location.search);
