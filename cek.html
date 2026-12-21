@@ -316,8 +316,9 @@
   const urlParams = new URLSearchParams(window.location.search);
   const notaOtomatis = urlParams.get('nota');
   if (notaOtomatis) {
-    document.getElementById('inputNota').value = notaOtomatis;
-    cariPesanan(notaOtomatis);
+    const notaRapih = notaOtomatis.trim().toUpperCase();
+    document.getElementById('inputNota').value = notaRapih;
+    cariPesanan(notaRapih);
   }
 </script>
 </body>
