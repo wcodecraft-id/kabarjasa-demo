@@ -18,20 +18,6 @@ function buatDataAwalDemo() {
   const sekarang = Date.now();
   return [
     {
-      kode_nota: "PRT-101",
-      kategori_usaha: "PRT",
-      nama_kategori: LABEL_KATEGORI.PRT,
-      nama_pelanggan: "Pelanggan Demo",
-      no_wa: NOMOR_WA_DEMO,
-      nama_barang: "Cetak Brosur A5 (500 lembar)",
-      status: "Diproses",
-      catatan_teknisi: "Sedang proses cetak dan potong rapi (simulasi demo).",
-      foto_before: "",
-      foto_proses: "",
-      foto_after: "",
-      waktu_buat: sekarang - 3600000
-    },
-    {
       kode_nota: "SRV-102",
       kategori_usaha: "SRV",
       nama_kategori: LABEL_KATEGORI.SRV,
@@ -43,35 +29,21 @@ function buatDataAwalDemo() {
       foto_before: "",
       foto_proses: "",
       foto_after: "",
-      waktu_buat: sekarang - 7200000
+      waktu_buat: sekarang - 3600000
     },
     {
-      kode_nota: "LND-103",
-      kategori_usaha: "LND",
-      nama_kategori: LABEL_KATEGORI.LND,
+      kode_nota: "PRT-101",
+      kategori_usaha: "PRT",
+      nama_kategori: LABEL_KATEGORI.PRT,
       nama_pelanggan: "Pelanggan Demo",
       no_wa: NOMOR_WA_DEMO,
-      nama_barang: "Cuci Sepatu Suede & Tas",
+      nama_barang: "Cetak Brosur A5 (500 lembar)",
       status: "Diproses",
-      catatan_teknisi: "Tahap pengeringan terkontrol (simulasi demo).",
+      catatan_teknisi: "Sedang proses cetak dan potong rapi (simulasi demo).",
       foto_before: "",
       foto_proses: "",
       foto_after: "",
-      waktu_buat: sekarang - 5400000
-    },
-    {
-      kode_nota: "JHT-104",
-      kategori_usaha: "JHT",
-      nama_kategori: LABEL_KATEGORI.JHT,
-      nama_pelanggan: "Pelanggan Demo",
-      no_wa: NOMOR_WA_DEMO,
-      nama_barang: "Permak Celana & Sablon Custom",
-      status: "Diterima",
-      catatan_teknisi: "Antrean jahit masuk (simulasi demo).",
-      foto_before: "",
-      foto_proses: "",
-      foto_after: "",
-      waktu_buat: sekarang - 6300000
+      waktu_buat: sekarang - 7200000
     }
   ];
 }
