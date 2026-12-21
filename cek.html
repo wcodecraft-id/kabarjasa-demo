@@ -76,7 +76,7 @@
 
   <div class="card-custom p-3 p-md-4 mb-4">
     <form id="formCari" class="d-flex gap-2 align-items-stretch">
-      <input type="text" id="inputNota" class="form-control form-control-lg" placeholder="Contoh: PRT-101, SRV-102" required>
+      <input type="text" id="inputNota" class="form-control form-control-lg" placeholder="Contoh: SRV-102, PRT-101" required>
       <button type="submit" class="btn btn-sage px-3 px-sm-4 fw-semibold text-nowrap">Cek</button>
     </form>
     <div id="daftarNotaCepat" class="d-flex align-items-center gap-1 gap-sm-2 flex-wrap mt-2 pt-1"></div>
@@ -139,20 +139,6 @@
 
   const DATA_AWAL_DEMO = [
     {
-      kode_nota: "PRT-101",
-      kategori_usaha: "PRT",
-      nama_kategori: LABEL_KATEGORI.PRT,
-      nama_pelanggan: "Pelanggan Demo",
-      no_wa: NOMOR_WA_DEMO,
-      nama_barang: "Cetak Brosur A5 (500 lembar)",
-      status: "Diproses",
-      catatan_teknisi: "Sedang proses cetak dan potong rapi (simulasi demo).",
-      foto_before: "",
-      foto_proses: "",
-      foto_after: "",
-      waktu_buat: Date.now() - 3600000
-    },
-    {
       kode_nota: "SRV-102",
       kategori_usaha: "SRV",
       nama_kategori: LABEL_KATEGORI.SRV,
@@ -161,6 +147,20 @@
       nama_barang: "Servis Laptop — Bersih Kipas & Pasta",
       status: "Siap Diambil",
       catatan_teknisi: "Sudah selesai dites dan siap diambil di kasir.",
+      foto_before: "",
+      foto_proses: "",
+      foto_after: "",
+      waktu_buat: Date.now() - 3600000
+    },
+    {
+      kode_nota: "PRT-101",
+      kategori_usaha: "PRT",
+      nama_kategori: LABEL_KATEGORI.PRT,
+      nama_pelanggan: "Pelanggan Demo",
+      no_wa: NOMOR_WA_DEMO,
+      nama_barang: "Cetak Brosur A5 (500 lembar)",
+      status: "Diproses",
+      catatan_teknisi: "Sedang proses cetak dan potong rapi (simulasi demo).",
       foto_before: "",
       foto_proses: "",
       foto_after: "",
@@ -189,7 +189,7 @@
     const daftar = muatDataDemo()
       .slice()
       .sort((a, b) => (b.waktu_buat || 0) - (a.waktu_buat || 0))
-      .slice(0, 6);
+      .slice(0, 2);
 
     wadah.innerHTML = "";
     if (daftar.length === 0) return;
