@@ -1,6 +1,6 @@
 const STORAGE_KEY = "kabarjasa_demo_pesanan_v1";
 const DRAFT_STORAGE_KEY = "kabarjasa_demo_draft_v1";
-const NOMOR_WA_DEMO = "080000000000";
+const NOMOR_WA_DEMO = "6280000000000";
 const modalUpdate = new bootstrap.Modal(document.getElementById("modalUpdate"));
 let semuaData = [];
 let draftAktifKode = "";
@@ -14,64 +14,67 @@ const LABEL_KATEGORI = {
   PRT: "Studio & Percetakan"
 };
 
-const DATA_AWAL_DEMO = [
-  {
-    kode_nota: "PRT-101",
-    kategori_usaha: "PRT",
-    nama_kategori: LABEL_KATEGORI.PRT,
-    nama_pelanggan: "Pelanggan Demo",
-    no_wa: NOMOR_WA_DEMO,
-    nama_barang: "Cetak Brosur A5 (500 lembar)",
-    status: "Diproses",
-    catatan_teknisi: "Sedang proses cetak dan potong rapi (simulasi demo).",
-    foto_before: "",
-    foto_proses: "",
-    foto_after: "",
-    waktu_buat: Date.now() - 3600000
-  },
-  {
-    kode_nota: "SRV-102",
-    kategori_usaha: "SRV",
-    nama_kategori: LABEL_KATEGORI.SRV,
-    nama_pelanggan: "Pelanggan Demo",
-    no_wa: NOMOR_WA_DEMO,
-    nama_barang: "Servis Laptop — Bersih Kipas & Pasta",
-    status: "Siap Diambil",
-    catatan_teknisi: "Sudah selesai dites dan siap diambil di kasir.",
-    foto_before: "",
-    foto_proses: "",
-    foto_after: "",
-    waktu_buat: Date.now() - 7200000
-  },
-  {
-    kode_nota: "LND-103",
-    kategori_usaha: "LND",
-    nama_kategori: LABEL_KATEGORI.LND,
-    nama_pelanggan: "Pelanggan Demo",
-    no_wa: NOMOR_WA_DEMO,
-    nama_barang: "Cuci Sepatu Suede & Tas",
-    status: "Diproses",
-    catatan_teknisi: "Tahap pengeringan terkontrol (simulasi demo).",
-    foto_before: "",
-    foto_proses: "",
-    foto_after: "",
-    waktu_buat: Date.now() - 5400000
-  },
-  {
-    kode_nota: "JHT-104",
-    kategori_usaha: "JHT",
-    nama_kategori: LABEL_KATEGORI.JHT,
-    nama_pelanggan: "Pelanggan Demo",
-    no_wa: NOMOR_WA_DEMO,
-    nama_barang: "Permak Celana & Sablon Custom",
-    status: "Diterima",
-    catatan_teknisi: "Antrean jahit masuk (simulasi demo).",
-    foto_before: "",
-    foto_proses: "",
-    foto_after: "",
-    waktu_buat: Date.now() - 6300000
-  }
-];
+function buatDataAwalDemo() {
+  const sekarang = Date.now();
+  return [
+    {
+      kode_nota: "PRT-101",
+      kategori_usaha: "PRT",
+      nama_kategori: LABEL_KATEGORI.PRT,
+      nama_pelanggan: "Pelanggan Demo",
+      no_wa: NOMOR_WA_DEMO,
+      nama_barang: "Cetak Brosur A5 (500 lembar)",
+      status: "Diproses",
+      catatan_teknisi: "Sedang proses cetak dan potong rapi (simulasi demo).",
+      foto_before: "",
+      foto_proses: "",
+      foto_after: "",
+      waktu_buat: sekarang - 3600000
+    },
+    {
+      kode_nota: "SRV-102",
+      kategori_usaha: "SRV",
+      nama_kategori: LABEL_KATEGORI.SRV,
+      nama_pelanggan: "Pelanggan Demo",
+      no_wa: NOMOR_WA_DEMO,
+      nama_barang: "Servis Laptop — Bersih Kipas & Pasta",
+      status: "Siap Diambil",
+      catatan_teknisi: "Sudah selesai dites dan siap diambil di kasir.",
+      foto_before: "",
+      foto_proses: "",
+      foto_after: "",
+      waktu_buat: sekarang - 7200000
+    },
+    {
+      kode_nota: "LND-103",
+      kategori_usaha: "LND",
+      nama_kategori: LABEL_KATEGORI.LND,
+      nama_pelanggan: "Pelanggan Demo",
+      no_wa: NOMOR_WA_DEMO,
+      nama_barang: "Cuci Sepatu Suede & Tas",
+      status: "Diproses",
+      catatan_teknisi: "Tahap pengeringan terkontrol (simulasi demo).",
+      foto_before: "",
+      foto_proses: "",
+      foto_after: "",
+      waktu_buat: sekarang - 5400000
+    },
+    {
+      kode_nota: "JHT-104",
+      kategori_usaha: "JHT",
+      nama_kategori: LABEL_KATEGORI.JHT,
+      nama_pelanggan: "Pelanggan Demo",
+      no_wa: NOMOR_WA_DEMO,
+      nama_barang: "Permak Celana & Sablon Custom",
+      status: "Diterima",
+      catatan_teknisi: "Antrean jahit masuk (simulasi demo).",
+      foto_before: "",
+      foto_proses: "",
+      foto_after: "",
+      waktu_buat: sekarang - 6300000
+    }
+  ];
+}
 
 function escapeHtml(text) {
   return String(text || "")
@@ -85,18 +88,20 @@ function muatStorage() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw === null) {
-      simpanStorage(DATA_AWAL_DEMO);
-      return [...DATA_AWAL_DEMO];
+      const awal = buatDataAwalDemo();
+      simpanStorage(awal);
+      return [...awal];
     }
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) {
-      simpanStorage(DATA_AWAL_DEMO);
-      return [...DATA_AWAL_DEMO];
+      const awal = buatDataAwalDemo();
+      simpanStorage(awal);
+      return [...awal];
     }
     return parsed.sort((a, b) => (b.waktu_buat || 0) - (a.waktu_buat || 0));
   } catch (err) {
     console.warn("Gagal membaca localStorage, memakai data awal:", err);
-    return [...DATA_AWAL_DEMO];
+    return buatDataAwalDemo();
   }
 }
 
@@ -288,7 +293,7 @@ document.getElementById("formTambah").addEventListener("submit", async (e) => {
 
     const noWaValid = formatNoWa(document.getElementById("noWa").value);
     if (!noWaValid) {
-      alert("Nomor WhatsApp tidak valid. Gunakan format 08... (10–15 digit).");
+      alert("Nomor WhatsApp tidak valid. Gunakan format 08... atau 628... (10–15 digit).");
       btn.disabled = false;
       btn.textContent = "Simpan Pesanan";
       return;
@@ -332,9 +337,11 @@ function formatNoWa(no) {
   if (!no) return "";
   let bersih = String(no).replace(/\D/g, "");
   if (bersih.startsWith("0")) {
-    bersih = "08" + bersih.slice(1);
+    bersih = "62" + bersih.slice(1);
+  } else if (bersih.startsWith("8")) {
+    bersih = "62" + bersih;
   }
-  if (!bersih.startsWith("08") || bersih.length < 10 || bersih.length > 15) {
+  if (!bersih.startsWith("628") || bersih.length < 10 || bersih.length > 15) {
     return "";
   }
   return bersih;
@@ -496,7 +503,9 @@ document.getElementById("cariNama").addEventListener("input", () => {
 
 document.getElementById("btnResetDemo")?.addEventListener("click", () => {
   if (confirm("Kembalikan data demo ke kondisi awal?")) {
-    simpanStorage(DATA_AWAL_DEMO);
+    draftAktifKode = "";
+    document.getElementById("infoDraftAktif")?.classList.add("d-none");
+    simpanStorage(buatDataAwalDemo());
     sinkronTampilan();
   }
 });
