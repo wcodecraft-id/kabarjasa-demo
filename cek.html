@@ -189,7 +189,7 @@
     const daftar = muatDataDemo()
       .slice()
       .sort((a, b) => (b.waktu_buat || 0) - (a.waktu_buat || 0))
-      .slice(0, 6);
+      .slice(0, 3);
 
     wadah.innerHTML = "";
     if (daftar.length === 0) return;
