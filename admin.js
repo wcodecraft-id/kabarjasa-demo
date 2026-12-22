@@ -278,7 +278,7 @@ document.getElementById("formTambah").addEventListener("submit", async (e) => {
       nama_pelanggan: document.getElementById("namaPelanggan").value.trim() || "Pelanggan Demo",
       no_wa: noWaValid,
       nama_barang: document.getElementById("namaBarang").value.trim(),
-      status: "Diterima",
+      status: "Diterima Admin",
       catatan_teknisi: "Pesanan telah diterima dan masuk antrean.",
       foto_before: base64Before,
       foto_proses: "",
